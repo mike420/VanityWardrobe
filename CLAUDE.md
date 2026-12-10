@@ -7,7 +7,7 @@ the details show stats and crafting costs. Client side only. It is the user's ow
 feature list. Do not decompile or copy its code.**
 
 Set up like the user's other mods, **ValheimSkies** (`E:\Valheim_Mods\ValheimSkies`) is the closest model: same repo layout,
-`Shared` submodule, csproj, `Package/` and `Nexus/` files, `UpdateManifest.ps1` and `UpdateNexusReadme.ps1`. When unsure how
+`Shared` submodule, csproj, `Package/` files and `UpdateManifest.ps1`. When unsure how
 something should be done, look at how Skies does it. Other mods are in `E:\Valheim_Mods` (`EinherjarBodies` is the biggest).
 
 ## Layout
@@ -35,7 +35,7 @@ VanityWardrobe/              the project
   Translations.cs            copied from Skies: loads Assets/Translations/<Language>/VanityWardrobe.json
   Properties/                AssemblyInfo.cs, IgnoreAccessModifiers.cs (needed, see Gotchas)
   Assets/Translations/       all nine languages as Skies (keys are all vanitywardrobe_*)
-  Package/, Nexus/           README, CHANGELOG, manifest, icon (placeholder) for Thunderstore and Nexus
+  Package/                   README, CHANGELOG, manifest, icon (placeholder) for Thunderstore
 ```
 
 Every `.cs` file is listed by hand in `VanityWardrobe.csproj` (old-style project): **add new files there too.** `tools/check.sh`
@@ -168,7 +168,7 @@ finds files itself, so it will not catch a missing csproj entry.
 - The real build is **Visual Studio** (`VanityWardrobe.sln`). `dotnet build` does not work on these old-style projects (it does not
   resolve JotunnLib). MSBuild is at `D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe`; from
   `VanityWardrobe/` run `MSBuild.exe VanityWardrobe.csproj -restore -p:Configuration=Release`. It deploys the DLL and translations to the game,
-  runs UpdateManifest.ps1 and UpdateNexusReadme.ps1, and writes `VanityWardrobe/ThunderStore/VanityWardrobe_v<version>.zip`.
+  runs UpdateManifest.ps1, and writes `VanityWardrobe/ThunderStore/VanityWardrobe_v<version>.zip`.
   Run on 2026-11-20: it works (one harmless warning: `_chestKey` is assigned but never used).
 - `tools/check.sh` compiles with Roslyn against the game's DLLs into `tools/out/` and deploys nothing. No error lines means it compiled.
   It compiles against the *publicized* `assembly_valheim`, so it cannot catch private-access problems that only fail at run time.
