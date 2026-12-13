@@ -160,7 +160,6 @@ internal sealed class WardrobePanel : MonoBehaviour
     private bool _outfitMode;
     private int _quality = 1;
     private float _nextRefresh;
-    private string _chestKey = "";
 
     // ---- opening and closing -------------------------------------------------------------------------------------------
 
